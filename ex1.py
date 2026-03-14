@@ -1,63 +1,66 @@
-class No:
-    def __init__(self, valor):
-        self.valor = valor
-        self.proximo = None
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
 
-class ListaEncadeada:
+class LinkedList:
     def __init__(self):
-        self.inicio = None
-        self.quantidade = 0
+        self.head = None
+        self._size = 0
 
-    def esta_vazia(self):
-        return self.inicio is None
+    def is_empty(self):
+        return self.head is None
 
-    def inserir_no_inicio(self, valor):
-        novo_no = No(valor)
-        novo_no.proximo = self.inicio
-        self.inicio = novo_no
-        self.quantidade += 1
+    def size(self):
+        return self._size
 
-    def inserir_no_fim(self, valor):
-        novo_no = No(valor)
-        if self.esta_vazia():
-            self.inicio = novo_no
+    def insert_beginning(self, value):
+        new_node = Node(value)
+        new_node.next = self.head
+        self.head = new_node
+        self._size += 1
+
+    def insert_end(self, value):
+        new_node = Node(value)
+        if self.is_empty():
+            self.head = new_node
         else:
-            atual = self.inicio
-            while atual.proximo:
-                atual = atual.proximo
-            atual.proximo = novo_no
-        self.quantidade += 1
+            current = self.head
+            while current.next:
+                current = current.next
+            current.next = new_node
+        self._size += 1
 
-    def buscar(self, valor):
-        atual = self.inicio
-        while atual:
-            if atual.valor == valor:
+    def search(self, value):
+        current = self.head
+        while current:
+            if current.data == value:
                 return True
-            atual = atual.proximo
+            current = current.next
         return False
 
-    def remover(self, valor):
-        if self.esta_vazia():
+    def remove(self, value):
+        if self.is_empty():
             return False
 
-        if self.inicio.valor == valor:
-            self.inicio = self.inicio.proximo
-            self.quantidade -= 1
+        if self.head.data == value:
+            self.head = self.head.next
+            self._size -= 1
             return True
 
-        atual = self.inicio
-        while atual.proximo:
-            if atual.proximo.valor == valor:
-                atual.proximo = atual.proximo.proximo
-                self.quantidade -= 1
+        current = self.head
+        while current.next:
+            if current.next.data == value:
+                current.next = current.next.next
+                self._size -= 1
                 return True
-            atual = atual.proximo
+            current = current.next
         
         return False
 
-    def mostrar_lista(self):
-        atual = self.inicio
-        while atual:
-            print(f"{atual.valor} -> ", end="")
-            atual = atual.proximo
-        print("Vazio")
+    def print_list(self):
+        current = self.head
+        while current:
+            print(f"{current.data} -> ", end="")
+            current = current.next
+        print("None")
